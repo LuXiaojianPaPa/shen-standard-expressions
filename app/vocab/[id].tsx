@@ -108,7 +108,7 @@ export default function VocabDetailPage() {
           </Surface>
 
           <View style={styles.metaRow}>
-            <Chip icon="tag" style={styles.metaChip} textStyle={styles.metaText}>
+            <Chip style={styles.metaChip} textStyle={styles.metaText}>
               {catInfo?.label || item.category}
             </Chip>
           </View>
@@ -119,16 +119,14 @@ export default function VocabDetailPage() {
 
         <Card.Actions>
           <Button
-            icon={isFav ? 'heart' : 'heart-outline'}
             onPress={() => toggleFavorite(item.id)}
             textColor={isFav ? '#FF5252' : '#5A5A7A'}
           >
-            {isFav ? '已收藏' : '收藏'}
+            {isFav ? '♥ 已收藏' : '♡ 收藏'}
           </Button>
 
           {item.isCustom ? (
             <Button
-              icon="pencil"
               onPress={() => {
                 setEditRegular(item.regular);
                 setEditStandard(item.standard.join(', '));
@@ -144,7 +142,6 @@ export default function VocabDetailPage() {
 
           {item.isCustom ? (
             <Button
-              icon="delete-outline"
               onPress={handleDelete}
               textColor="#FF5252"
             >

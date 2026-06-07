@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
-import { Icon } from 'react-native-paper';
 import { Platform } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function TabLayout() {
   return (
@@ -27,7 +27,7 @@ export default function TabLayout() {
           title: '首页',
           headerTitle: '申论规范词训练',
           tabBarIcon: ({ color, size }) => (
-            <Icon source="home-outline" color={color} size={size} />
+            <MaterialCommunityIcons name="home-outline" color={color} size={size} />
           ),
         }}
       />
@@ -37,7 +37,7 @@ export default function TabLayout() {
           title: '训练',
           headerTitle: '规范词训练',
           tabBarIcon: ({ color, size }) => (
-            <Icon source="pencil-outline" color={color} size={size} />
+            <MaterialCommunityIcons name="pencil-outline" color={color} size={size} />
           ),
         }}
       />
@@ -47,7 +47,7 @@ export default function TabLayout() {
           title: '改写',
           headerTitle: '句子改写',
           tabBarIcon: ({ color, size }) => (
-            <Icon source="file-document-edit-outline" color={color} size={size} />
+            <MaterialCommunityIcons name="file-document-edit-outline" color={color} size={size} />
           ),
         }}
       />
@@ -57,7 +57,7 @@ export default function TabLayout() {
           title: '统计',
           headerTitle: '学习统计',
           tabBarIcon: ({ color, size }) => (
-            <Icon source="chart-bar" color={color} size={size} />
+            <MaterialCommunityIcons name="chart-bar" color={color} size={size} />
           ),
         }}
       />

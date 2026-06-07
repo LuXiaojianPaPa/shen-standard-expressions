@@ -127,7 +127,6 @@ export default function RewritePage() {
           </Text>
           <Button
             mode="contained"
-            icon="robot"
             onPress={handleGenerateAI}
             loading={isLoading}
             disabled={isLoading}

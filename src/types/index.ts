@@ -52,7 +52,6 @@ export interface RewriteRecord {
 export interface Category {
   key: string;
   label: string;
-  icon: string;
   color: string;
 }
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, ScrollView, FlatList, Platform, Alert } from 'react-native';
-import { Text, Chip, Searchbar, FAB, IconButton, Button } from 'react-native-paper';
+import { Text, Chip, Searchbar, FAB, Button } from 'react-native-paper';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -94,7 +94,6 @@ export default function VocabListPage() {
       <View style={styles.toolRow}>
         <Button
           mode="outlined"
-          icon="import"
           onPress={handleImport}
           loading={importing}
           disabled={importing}
@@ -106,7 +105,6 @@ export default function VocabListPage() {
         </Button>
         <Button
           mode="contained"
-          icon="export"
           onPress={handleExport}
           loading={exporting}
           disabled={exporting}

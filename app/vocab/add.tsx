@@ -97,7 +97,6 @@ export default function AddVocabPage() {
             onPress={() => setMenuVisible(true)}
             style={styles.categoryBtn}
             textColor="#1A1A2E"
-            icon={selectedCat?.icon}
           >
             {selectedCat?.label || '选择分类'}
           </Button>
@@ -111,7 +110,6 @@ export default function AddVocabPage() {
               setMenuVisible(false);
             }}
             title={cat.label}
-            leadingIcon={cat.icon}
           />
         ))}
       </Menu>

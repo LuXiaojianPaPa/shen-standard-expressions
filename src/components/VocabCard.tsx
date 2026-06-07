@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { Card, Text, IconButton } from 'react-native-paper';
+import { Card, Text } from 'react-native-paper';
 import { VocabItem } from '../types';
 
 interface VocabCardProps {
@@ -45,12 +45,11 @@ export default function VocabCard({
               </View>
               <Text style={styles.standard}>{item.standard.join(' / ')}</Text>
             </View>
-            <IconButton
-              icon={isFavorite ? 'heart' : 'heart-outline'}
-              iconColor={isFavorite ? '#FF5252' : '#C0C0D0'}
-              size={22}
-              onPress={onToggleFavorite}
-            />
+            <TouchableOpacity onPress={onToggleFavorite} style={styles.favBtn}>
+              <Text style={[styles.favIcon, isFavorite && styles.favActive]}>
+                {isFavorite ? '♥' : '♡'}
+              </Text>
+            </TouchableOpacity>
           </View>
 
           {expanded ? (
@@ -118,6 +117,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#1A1A2E',
+  },
+  favBtn: {
+    padding: 8,
+  },
+  favIcon: {
+    fontSize: 20,
+    color: '#C0C0D0',
+  },
+  favActive: {
+    color: '#FF5252',
   },
   expandedContent: {
     marginTop: 8,

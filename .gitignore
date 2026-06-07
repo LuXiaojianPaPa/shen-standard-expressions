@@ -37,6 +37,12 @@ src/constants/apikey.ts
 # typescript
 *.tsbuildinfo
 
+# IDE / AI tools
+.codebuddy/
+.claude/
+AGENTS.md
+CLAUDE.md
+
 # generated native folders
 /ios
 /android

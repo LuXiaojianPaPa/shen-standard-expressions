@@ -38,10 +38,14 @@ export async function judgeRewriteAnswer(
   referenceAnswer: string,
   apiKey: string
 ): Promise<JudgeResult> {
+  const refStr = referenceAnswer
+    ? `参考答案提示：${referenceAnswer}\n请根据提示给出一个标准改写作为 reference 字段。`
+    : '请自行给出一个标准改写作为 reference 字段。';
+
   const prompt = `你是一位申论考试阅卷专家，正在批改"句子改写"题目。
 
 原句："${regularSentence}"
-参考答案："${referenceAnswer}"
+${refStr}
 考生改写："${userAnswer}"
 
 请从以下维度评判（0-100分，60分为合格线）：
@@ -50,7 +54,7 @@ export async function judgeRewriteAnswer(
 - 原意是否完整保留
 
 请仅返回以下JSON格式，不要有其他内容：
-{"score": 数字, "isCorrect": true/false, "feedback": "简短点评（40字以内）", "reference": "${referenceAnswer}"}`;
+{"score": 数字, "isCorrect": true/false, "feedback": "简短点评（40字以内）", "reference": "你的标准改写"}`;
 
   return callDeepSeekAPI(prompt, apiKey);
 }

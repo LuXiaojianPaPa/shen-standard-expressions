@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, ScrollView, Platform } from 'react-native';
-import { Text, Button, Surface, IconButton, TextInput } from 'react-native-paper';
+import { Text, Button, Surface, TextInput } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
@@ -97,7 +97,6 @@ export default function HomePage() {
       <View style={styles.actions}>
         <Button
           mode="contained"
-          icon="pencil-outline"
           buttonColor="#1A3A5C"
           textColor="#FFFFFF"
           style={styles.actionBtn}
@@ -109,7 +108,6 @@ export default function HomePage() {
         </Button>
         <Button
           mode="contained"
-          icon="file-document-edit-outline"
           buttonColor="#2B5A8C"
           textColor="#FFFFFF"
           style={styles.actionBtn}
@@ -121,7 +119,6 @@ export default function HomePage() {
         </Button>
         <Button
           mode="outlined"
-          icon="book-open-outline"
           textColor="#1A3A5C"
           style={[styles.actionBtn, styles.outlineBtn]}
           contentStyle={styles.actionBtnContent}
@@ -138,12 +135,13 @@ export default function HomePage() {
           <Text style={styles.apiLabel}>
             {apiKey ? 'DeepSeek API 已配置 ✓' : '请先配置 DeepSeek API Key'}
           </Text>
-          <IconButton
-            icon={apiKey ? 'cog' : 'alert-circle-outline'}
-            iconColor={apiKey ? '#4CAF50' : '#FF9800'}
-            size={20}
+          <Button
+            mode="text"
+            textColor={apiKey ? '#4CAF50' : '#FF9800'}
             onPress={() => setShowApiInput(!showApiInput)}
-          />
+          >
+            设置
+          </Button>
         </View>
         {showApiInput ? (
           <View style={{ marginTop: 12 }}>
@@ -156,7 +154,6 @@ export default function HomePage() {
               style={styles.apiInput}
               outlineColor="#E0DCD5"
               activeOutlineColor="#1A3A5C"
-              right={<TextInput.Icon icon="key-variant" />}
             />
             <View style={styles.apiBtnRow}>
               <Button

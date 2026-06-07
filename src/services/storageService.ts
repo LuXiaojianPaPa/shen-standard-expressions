@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { STORAGE_KEYS } from '../constants/config';
-import { DEFAULT_API_KEY } from '../constants/apikey';
 import { TrainRecord, RewriteRecord, VocabItem, RewriteItem } from '../types';
 
 const tryCatch = async <T>(fn: () => Promise<T>, fallback: T): Promise<T> => {
@@ -15,8 +14,8 @@ const tryCatch = async <T>(fn: () => Promise<T>, fallback: T): Promise<T> => {
 export async function getApiKey(): Promise<string> {
   return tryCatch(async () => {
     const val = await AsyncStorage.getItem(STORAGE_KEYS.apiKey);
-    return val || DEFAULT_API_KEY;
-  }, DEFAULT_API_KEY);
+    return val || '';
+  }, '');
 }
 
 export async function saveApiKey(key: string): Promise<void> {

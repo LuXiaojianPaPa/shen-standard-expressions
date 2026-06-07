@@ -141,7 +141,6 @@ export default function TrainPage() {
           </Text>
           <Button
             mode="contained"
-            icon="robot"
             onPress={handleGenerateAI}
             loading={isLoading}
             disabled={isLoading}

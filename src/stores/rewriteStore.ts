@@ -125,10 +125,12 @@ export const useRewriteStore = create<RewriteState>((set, get) => ({
     set({ isLoading: true, error: null });
 
     try {
-      // AI生成的题目没有参考答案，AI自行评判
+      const referenceHint = aiQuestion.targetWords.length > 0
+        ? `参考答案提示：应使用以下规范词：${aiQuestion.targetWords.join('、')}`
+        : '';
       const result = await judgeRewriteAnswer(
         aiQuestion.sentence, userAnswer.trim(),
-        '', // 不传参考答案
+        referenceHint,
         apiKey
       );
 
